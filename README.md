@@ -2,7 +2,7 @@
 
 A standalone, content-neutral IRC download manager and API, using Lurker's DCC receiver and protocol parser. Magarr and other applications can queue files and track progress through the API. Content identification, archive inspection, duplicates and library sorting belong to the consuming application.
 
-[Download the Windows installer](https://github.com/oceanmasterza/relay/releases/latest) · [Report an issue](https://github.com/oceanmasterza/relay/issues)
+[Download the Windows installer](https://github.com/oceanmasterza/relay/releases/tag/v0.1.5) · [Report an issue](https://github.com/oceanmasterza/relay/issues)
 
 ## Windows
 
