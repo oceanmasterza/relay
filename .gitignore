@@ -11,6 +11,7 @@ scripts/*
 !scripts/extract-lurker.mjs
 !scripts/make-relay-icon.py
 !scripts/test-gui.mjs
+!scripts/backup-source.mjs
 *.pfx
 *.p12
 .env
