@@ -1,0 +1,19 @@
+node_modules/
+data/
+dist/
+output/
+research/
+*.log
+magarr-integration/
+# Local operational helpers can contain account-specific configuration.
+scripts/*
+!scripts/build-windows.ps1
+!scripts/extract-lurker.mjs
+!scripts/make-relay-icon.py
+!scripts/test-gui.mjs
+*.pfx
+*.p12
+.env
+.env.*
+api-key.txt
+.github/

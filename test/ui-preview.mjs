@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {createApp} from '../src/server.mjs';
+import {networkInput} from '../src/validation.mjs';
+import {fixture,until} from './fixture.mjs';
+const dir=path.resolve('output/ui-preview');fs.mkdirSync(dir,{recursive:true});
+fs.writeFileSync(path.join(dir,'api-key.txt'),'ui-preview-only');
+const peer=await fixture({delay:20});
+const app=await createApp({dataDir:dir,port:18788,engineOptions:{allowPrivateDcc:true}});
+const network=app.store.saveNetwork(networkInput({name:'Local test sender',host:'127.0.0.1',port:peer.port,nick:'RelayPreview',channels:['#fixtures'],tls:false}));
+const j=app.engine.enqueue({networkId:network.id,bot:'FixtureBot',pack:1});
+await until(()=>app.store.job(j.id).state==='completed');
+const paused=app.engine.enqueue({networkId:network.id,bot:'FixtureBot',pack:2});
+await until(()=>app.store.job(paused.id).bytes>0);await app.engine.action(paused.id,'pause');
+console.log('Preview ready: http://127.0.0.1:18788/#key=ui-preview-only');
+process.on('SIGINT',async()=>{await app.close();await peer.close();});

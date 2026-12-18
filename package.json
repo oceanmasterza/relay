@@ -1,0 +1,7 @@
+{
+  "name": "relay-xdcc", "version": "0.1.5", "private": true, "type": "module",
+  "description": "Standalone Windows IRC download queue and API, powered by Lurker's DCC engine",
+  "license": "MPL-2.0", "engines": { "node": ">=24.0.0" },
+  "scripts": { "start": "node src/main.mjs", "test": "node --test --test-concurrency=1 test/*.test.mjs" },
+  "dependencies": { "irc-framework": "4.14.0" }
+}
