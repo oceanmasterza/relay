@@ -12,6 +12,7 @@ scripts/*
 !scripts/make-relay-icon.py
 !scripts/test-gui.mjs
 !scripts/backup-source.mjs
+!scripts/Backup-Source.ps1
 *.pfx
 *.p12
 .env
